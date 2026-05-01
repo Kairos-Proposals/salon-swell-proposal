@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美容サロンHP SWELLリニューアル提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EF;
+  --cream: #F2EDE6;
+  --warm: #EDE7DC;
+  --white: #FDFCFA;
+  --navy: #1E2028;
+  --sage: #7A9E80;
+  --sage-light: rgba(122,158,128,0.1);
+  --sage-border: rgba(122,158,128,0.3);
+  --beige: #C8A878;
+  --beige-light: rgba(200,168,120,0.1);
+  --beige-border: rgba(200,168,120,0.3);
+  --gray: #7A7470;
+  --stone: #DDD8D0;
+  --text: #2A2420;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:80px 28px 64px; position:relative; overflow:hidden;
+  background:linear-gradient(160deg, #1A1C14 0%, #1E2018 50%, #141810 100%);
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 30%, rgba(122,158,128,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-deco {
+  position:absolute; bottom:-60px; right:-60px;
+  width:320px; height:320px; border-radius:50%;
+  border:1px solid rgba(122,158,128,0.08); pointer-events:none;
+}
+.hero-deco2 {
+  position:absolute; bottom:-120px; right:-120px;
+  width:500px; height:500px; border-radius:50%;
+  border:1px solid rgba(122,158,128,0.04); pointer-events:none;
+}
+.hero-top { position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--sage), transparent); }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--sage-border); background:var(--sage-light);
+  padding:5px 16px; font-family:'DM Mono',monospace;
+  font-size:10px; color:var(--sage); letter-spacing:0.14em;
+  text-transform:uppercase; margin-bottom:36px; width:fit-content;
+}
+.hero-label { font-family:'DM Mono',monospace; font-size:11px; color:var(--sage); letter-spacing:0.1em; margin-bottom:16px; opacity:0.8; }
+.hero h1 {
+  font-family:'Noto Serif JP',serif; font-size:clamp(28px,6.5vw,52px);
+  font-weight:700; line-height:1.45; margin-bottom:20px; color:#FAFAF8;
+}
+.hero h1 em { font-style:normal; color:var(--sage); }
+.hero-divider { width:40px; height:1px; background:linear-gradient(90deg, var(--sage), transparent); margin:22px 0; }
+.hero-sub { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.9; max-width:520px; margin-bottom:48px; font-weight:300; }
+.hero-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:rgba(255,255,255,0.06); max-width:420px;
+}
+.stat { background:rgba(255,255,255,0.03); padding:16px 12px; text-align:center; }
+.stat-val { display:block; font-family:'DM Mono',monospace; font-size:15px; color:var(--sage); line-height:1; margin-bottom:5px; }
+.stat-label { font-size:10px; color:rgba(255,255,255,0.25); line-height:1.5; }
+
+/* SECTION */
+.section { padding:72px 28px; }
+.sec-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--sage); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:10px; }
+.sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,5vw,34px); font-weight:700; line-height:1.4; margin-bottom:16px; color:var(--navy); }
+.sec-body { font-size:14px; line-height:1.9; color:var(--gray); font-weight:300; }
+
+/* INSIGHT */
+.insight { background:var(--white); }
+.insight-cards { display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.insight-card {
+  padding:20px 20px 20px 26px; background:var(--bg);
+  border:1px solid var(--stone); border-left:2px solid var(--sage);
+}
+.insight-card.beige { border-left-color:var(--beige); background:var(--cream); }
+.insight-card h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.insight-card p { font-size:13px; color:var(--gray); line-height:1.8; }
+
+/* MOCKUP */
+.mockup { background:var(--cream); }
+.mockup-note {
+  margin-top:16px; margin-bottom:28px; padding:14px 18px;
+  background:var(--sage-light); border:1px solid var(--sage-border);
+  font-size:13px; color:var(--sage); line-height:1.7;
+}
+.mockup-frame {
+  border:1px solid var(--stone); overflow:hidden;
+  box-shadow:0 12px 40px rgba(30,32,40,0.1);
+}
+.mockup-bar {
+  background:var(--navy); padding:10px 16px;
+  display:flex; align-items:center; gap:8px;
+}
+.dot { width:10px; height:10px; border-radius:50%; }
+.mockup-url {
+  flex:1; background:rgba(255,255,255,0.08);
+  padding:4px 12px; font-family:'DM Mono',monospace;
+  font-size:11px; color:rgba(255,255,255,0.35);
+}
+
+/* サロンページモック */
+.m-nav {
+  background:var(--white); padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--stone);
+}
+.m-logo { font-family:'Noto Serif JP',serif; font-size:16px; font-weight:700; color:var(--navy); letter-spacing:0.08em; }
+.m-logo small { display:block; font-family:'DM Mono',monospace; font-size:9px; color:var(--gray); letter-spacing:0.14em; font-weight:400; margin-top:1px; }
+.m-nav-links { display:flex; gap:22px; }
+.m-nav-link { font-size:11px; color:var(--gray); letter-spacing:0.04em; }
+.m-nav-cta { background:var(--sage); color:var(--white); padding:8px 18px; font-size:11px; font-weight:700; letter-spacing:0.04em; }
+
+/* FV */
+.m-fv {
+  position:relative; overflow:hidden; min-height:320px;
+  display:grid; grid-template-columns:1fr 1fr;
+}
+.m-fv-img {
+  background:linear-gradient(135deg, #D8D0C4 0%, #C8C0B0 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:72px; min-height:300px; position:relative;
+}
+.m-fv-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent 50%, var(--white));
+}
+.m-fv-text {
+  background:var(--white); padding:48px 32px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.m-fv-en { font-family:'DM Mono',monospace; font-size:9px; color:var(--sage); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:12px; }
+.m-fv h2 { font-family:'Noto Serif JP',serif; font-size:clamp(18px,3vw,26px); font-weight:700; color:var(--navy); line-height:1.6; margin-bottom:12px; }
+.m-fv-sub { font-size:12px; color:var(--gray); line-height:1.9; margin-bottom:24px; }
+.m-fv-btns { display:flex; flex-direction:column; gap:8px; max-width:200px; }
+.m-btn-sage { background:var(--sage); color:var(--white); padding:12px 20px; font-size:12px; font-weight:700; text-align:center; letter-spacing:0.04em; }
+.m-btn-line { background:#06C755; color:var(--white); padding:10px 20px; font-size:12px; font-weight:700; text-align:center; }
+.m-btn-ghost { background:transparent; border:1px solid var(--stone); color:var(--gray); padding:10px 20px; font-size:12px; text-align:center; }
+
+/* コンセプト */
+.m-concept {
+  background:var(--cream); padding:36px 28px; text-align:center;
+  border-bottom:1px solid var(--stone);
+}
+.m-concept-en { font-family:'DM Mono',monospace; font-size:9px; color:var(--beige); letter-spacing:0.2em; margin-bottom:10px; }
+.m-concept-title { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+.m-concept-text { font-size:12px; color:var(--gray); line-height:2; max-width:480px; margin:0 auto 20px; }
+.m-concept-tags { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.m-concept-tag { font-size:11px; color:var(--sage); background:var(--sage-light); border:1px solid var(--sage-border); padding:4px 12px; }
+
+/* メニュー */
+.m-menu { background:var(--white); padding:28px 24px; border-bottom:1px solid var(--stone); }
+.m-menu-en { font-family:'DM Mono',monospace; font-size:9px; color:var(--sage); letter-spacing:0.18em; margin-bottom:6px; }
+.m-menu-title { font-family:'Noto Serif JP',serif; font-size:18px; font-weight:700; color:var(--navy); margin-bottom:16px; }
+.m-menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.m-menu-item { background:var(--bg); border:1px solid var(--stone); padding:16px; }
+.m-menu-icon { font-size:22px; margin-bottom:8px; }
+.m-menu-name { font-size:12px; font-weight:700; color:var(--navy); margin-bottom:3px; }
+.m-menu-price { font-family:'DM Mono',monospace; font-size:11px; color:var(--sage); }
+.m-menu-desc { font-size:10px; color:var(--gray); margin-top:3px; line-height:1.5; }
+
+/* アクセス・SNS */
+.m-access { background:var(--cream); padding:28px 24px; border-bottom:1px solid var(--stone); }
+.m-access-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.m-access-item { padding:14px 16px; background:var(--white); border:1px solid var(--stone); }
+.m-access-label { font-family:'DM Mono',monospace; font-size:9px; color:var(--sage); letter-spacing:0.12em; margin-bottom:6px; }
+.m-access-text { font-size:12px; color:var(--navy); line-height:1.6; }
+.m-sns { display:flex; gap:8px; margin-top:14px; }
+.m-sns-btn { padding:10px 18px; font-size:12px; font-weight:700; }
+.m-sns-btn.line { background:#06C755; color:#fff; }
+.m-sns-btn.ig { background:linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color:#fff; }
+.m-sns-btn.gmap { background:#4285F4; color:#fff; }
+
+/* CTAセクション */
+.m-cta { background:var(--navy); padding:32px 24px; text-align:center; }
+.m-cta-title { font-family:'Noto Serif JP',serif; font-size:18px; font-weight:700; color:var(--white); margin-bottom:6px; }
+.m-cta-sub { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:18px; line-height:1.7; }
+.m-cta-btns { display:flex; gap:10px; justify-content:center; }
+.m-cta-btn-main { background:var(--sage); color:var(--white); padding:12px 24px; font-size:13px; font-weight:700; }
+.m-cta-btn-line { background:#06C755; color:var(--white); padding:12px 24px; font-size:13px; font-weight:700; }
+
+/* SCOPE */
+.scope { background:var(--white); }
+.scope-list { display:flex; flex-direction:column; gap:0; margin-top:28px; border:1px solid var(--stone); }
+.scope-row {
+  display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center;
+  padding:14px 20px; border-bottom:1px solid var(--stone); font-size:13px;
+}
+.scope-row:last-child { border-bottom:none; }
+.scope-row-label { color:var(--gray); }
+.scope-val {
+  font-family:'DM Mono',monospace; font-size:11px;
+  color:var(--sage); background:var(--sage-light);
+  border:1px solid var(--sage-border); padding:2px 8px; white-space:nowrap;
+}
+.scope-val.beige { color:var(--beige); background:var(--beige-light); border-color:var(--beige-border); }
+
+/* ESTIMATE */
+.estimate { background:var(--cream); }
+.estimate-box { margin-top:24px; border:1px solid var(--stone); background:var(--white); overflow:hidden; }
+.estimate-header {
+  padding:20px 24px; border-bottom:1px solid var(--stone);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:8px; background:var(--navy); position:relative;
+}
+.estimate-header::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, var(--sage), var(--beige)); }
+.estimate-header h3 { font-size:15px; font-weight:700; color:var(--white); }
+.estimate-price { font-family:'Noto Serif JP',serif; font-size:26px; font-weight:700; color:rgba(200,200,180,0.9); line-height:1; }
+.estimate-price small { font-family:'Noto Sans JP',sans-serif; font-size:11px; color:rgba(255,255,255,0.4); margin-left:6px; }
+.estimate-rows { padding:14px 24px; }
+.estimate-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--stone); font-size:13px; }
+.estimate-row:last-child { border-bottom:none; }
+.estimate-row-label { color:var(--gray); }
+.estimate-row-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--navy); }
+.estimate-note { margin:0 24px 18px; padding:12px 14px; background:var(--sage-light); border:1px solid var(--sage-border); font-size:12px; color:var(--sage); line-height:1.7; }
+
+/* PROCESS */
+.process { background:var(--white); }
+.process-steps { display:flex; flex-direction:column; margin-top:28px; }
+.step { display:grid; grid-template-columns:44px 1fr; gap:14px; padding-bottom:24px; }
+.step:last-child { padding-bottom:0; }
+.step-left { display:flex; flex-direction:column; align-items:center; }
+.step-num { width:34px; height:34px; background:var(--sage); display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:12px; font-weight:700; color:var(--white); flex-shrink:0; }
+.step-line { width:1px; flex:1; background:var(--stone); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:5px; }
+.step-content h3 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+.step-content p { font-size:13px; color:var(--gray); line-height:1.7; }
+.step-duration { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; color:var(--sage); background:var(--sage-light); border:1px solid var(--sage-border); padding:2px 8px; margin-top:6px; }
+
+/* PORTFOLIO */
+.portfolio { background:var(--navy); padding:72px 28px; }
+.portfolio .sec-title { color:var(--white); }
+.portfolio-links { display:flex; flex-direction:column; gap:1px; margin-top:24px; background:rgba(255,255,255,0.07); }
+.portfolio-link { display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.03); padding:16px 20px; text-decoration:none; transition:background 0.2s; }
+.portfolio-link:hover { background:rgba(255,255,255,0.06); }
+.portfolio-link h4 { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.portfolio-link p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.25); }
+.p-arrow { color:var(--sage); font-size:16px; }
+
+/* CTA */
+.cta { background:var(--bg); padding:72px 28px; text-align:center; }
+.cta-box { background:var(--white); border:1px solid var(--stone); padding:40px 24px; margin-top:28px; position:relative; overflow:hidden; }
+.cta-box::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--sage), var(--beige)); }
+.cta-name { font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.cta-role { font-family:'DM Mono',monospace; font-size:11px; color:var(--gray); margin-bottom:20px; }
+.cta-divider { height:1px; background:var(--stone); margin:18px 0; }
+.cta-message { font-size:13px; color:var(--gray); line-height:1.9; }
+
+footer { background:var(--navy); border-top:1px solid rgba(255,255,255,0.06); padding:18px 28px; text-align:center; }
+footer p { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.2); }
+
+@media (min-width:768px) {
+  .hero { padding:100px 64px; }
+  .section,.mockup,.portfolio,.cta { padding:96px 64px; }
+  .insight-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .insight-cards .insight-card:first-child { grid-column:1/-1; }
+  .scope-list { display:grid; grid-template-columns:1fr 1fr; }
+  .scope-row { border-right:1px solid var(--stone); }
+  .scope-row:nth-child(2n) { border-right:none; }
+  .process-steps { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .step { padding-bottom:0; }
+  .portfolio-links { display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .cta-box { max-width:520px; margin:28px auto 0; padding:48px; }
+}
+@media (max-width:600px) {
+  .m-fv { grid-template-columns:1fr; }
+  .m-fv-img { display:none; }
+  .m-menu-grid { grid-template-columns:1fr 1fr; }
+  .m-access-grid { grid-template-columns:1fr; }
+  .m-cta-btns { flex-direction:column; align-items:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-top"></div>
+  <div class="hero-badge">makao27 様　制作提案書</div>
+  <div class="hero-label">WordPress SWELL / 美容サロンHP リニューアル提案</div>
+  <h1>「写真が映える」<br>「予約につながる」<br><em>隠れ家サロンらしい</em><br>サイトへ。</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">北欧ナチュラル・余白多め・隠れ家サロンのコンセプトはSWELLと非常に相性が良いと感じています。既存コンテンツを活かしながら、「なんとなく良いサイト」から「予約につながるサイト」へ。</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">SWELL</span><span class="stat-label">テーマ変更<br>得意領域</span></div>
+    <div class="stat"><span class="stat-val">既存</span><span class="stat-label">コンテンツ<br>引き継ぎ対応</span></div>
+    <div class="stat"><span class="stat-val">補助金</span><span class="stat-label">見積書発行<br>対応可能</span></div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="section insight">
+  <div class="sec-label">Our Insight</div>
+  <h2 class="sec-title">このサイトを<br>変えるべきポイント</h2>
+  <p class="sec-body">現在のHPを拝見したうえで感じた改善ポイントと、SWELLを選んだ理由をお伝えします。</p>
+  <div class="insight-cards">
+    <div class="insight-card">
+      <h3>📸 美容サロンは「写真の見せ方」と「予約までの流れ」が集客を左右する</h3>
+      <p>北欧ナチュラル・隠れ家サロンのコンセプトは、余白とトーンの統一が命です。SWELLは余白設計・写真ファーストのレイアウトが得意で、このコンセプトと非常に相性が良いテーマです。テーマ変更によって「サイトが変わった」と感じていただける仕上がりにできます。</p>
+    </div>
+    <div class="insight-card beige">
+      <h3>📱 スマホからの予約導線が成否を決める</h3>
+      <p>美容サロンを探すユーザーの多くはスマホで検索し、そのままLINEや予約フォームへ進みます。Google マップ・LINE・Instagram への導線をスマホで自然に設計することで、「見てすぐ予約」の流れが作れます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP -->
+<section class="section mockup">
+  <div class="sec-label">Design Mockup</div>
+  <h2 class="sec-title">リニューアル後の<br>サイトイメージ</h2>
+  <p class="sec-body">北欧ナチュラル・余白多め・写真が映えるSWELLベースのトップページイメージです。既存コンテンツを活かしながら大きく印象が変わります。</p>
+  <div class="mockup-note">💡 以下はリニューアル後のページ構成モックです。実際の制作では現在のサイトのコンテンツ・写真を活かしながら、SWELLで再構築します。</div>
+
+  <div class="mockup-frame">
+    <div class="mockup-bar">
+      <div class="dot" style="background:#FF5F56"></div>
+      <div class="dot" style="background:#FFBD2E"></div>
+      <div class="dot" style="background:#27C93F"></div>
+      <div class="mockup-url">ご指定ドメイン / トップページ（リニューアル後）</div>
+    </div>
+
+    <!-- ナビ -->
+    <div class="m-nav">
+      <div class="m-logo">
+        Salon Name
+        <small>BEAUTY SALON</small>
+      </div>
+      <div class="m-nav-links">
+        <span class="m-nav-link">About</span>
+        <span class="m-nav-link">Menu</span>
+        <span class="m-nav-link">Gallery</span>
+        <span class="m-nav-link">Access</span>
+      </div>
+      <div class="m-nav-cta">ご予約はこちら</div>
+    </div>
+
+    <!-- FV -->
+    <div class="m-fv">
+      <div class="m-fv-img">🌿</div>
+      <div class="m-fv-text">
+        <div class="m-fv-en">HIDE AWAY BEAUTY SALON</div>
+        <h2>あなただけの<br>特別な時間を。</h2>
+        <p class="m-fv-sub">北欧スタイルの空間で、<br>ゆったりとした贅沢なひとときを。<br>完全予約制の隠れ家サロン。</p>
+        <div class="m-fv-btns">
+          <div class="m-btn-sage">▶ ご予約・お問い合わせ</div>
+          <div class="m-btn-line">📲 LINEで予約する</div>
+          <div class="m-btn-ghost">メニューを見る →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- コンセプト -->
+    <div class="m-concept">
+      <div class="m-concept-en">CONCEPT</div>
+      <div class="m-concept-title">こだわりの空間と技術</div>
+      <p class="m-concept-text">北欧インテリアに囲まれた、完全予約制の隠れ家サロン。お客様一人ひとりに寄り添い、内側からも外側からも美しくなれる時間をご提供します。</p>
+      <div class="m-concept-tags">
+        <span class="m-concept-tag">北欧ナチュラル</span>
+        <span class="m-concept-tag">完全予約制</span>
+        <span class="m-concept-tag">隠れ家サロン</span>
+        <span class="m-concept-tag">女性専用</span>
+      </div>
+    </div>
+
+    <!-- メニュー -->
+    <div class="m-menu">
+      <div class="m-menu-en">MENU</div>
+      <div class="m-menu-title">メニュー</div>
+      <div class="m-menu-grid">
+        <div class="m-menu-item">
+          <div class="m-menu-icon">✂️</div>
+          <div class="m-menu-name">カット</div>
+          <div class="m-menu-price">¥〇,〇〇〇〜</div>
+          <div class="m-menu-desc">丁寧なカウンセリングで理想のスタイルへ</div>
+        </div>
+        <div class="m-menu-item">
+          <div class="m-menu-icon">🎨</div>
+          <div class="m-menu-name">カラー</div>
+          <div class="m-menu-price">¥〇,〇〇〇〜</div>
+          <div class="m-menu-desc">髪への負担を最小限にしたカラーリング</div>
+        </div>
+        <div class="m-menu-item">
+          <div class="m-menu-icon">💆</div>
+          <div class="m-menu-name">トリートメント</div>
+          <div class="m-menu-price">¥〇,〇〇〇〜</div>
+          <div class="m-menu-desc">頭皮から毛先まで集中ケア</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- アクセス・SNS -->
+    <div class="m-access">
+      <div class="m-menu-en" style="font-family:'DM Mono',monospace;font-size:9px;color:var(--sage);letter-spacing:0.18em;margin-bottom:6px;">ACCESS & SNS</div>
+      <div class="m-menu-title" style="font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:0;">アクセス・SNS</div>
+      <div class="m-access-grid">
+        <div class="m-access-item">
+          <div class="m-access-label">ADDRESS</div>
+          <div class="m-access-text">〇〇県〇〇市〇〇〇-〇〇<br>〇〇駅より徒歩〇分</div>
+        </div>
+        <div class="m-access-item">
+          <div class="m-access-label">HOURS</div>
+          <div class="m-access-text">平日 〇〇:〇〇〜〇〇:〇〇<br>土日祝 〇〇:〇〇〜〇〇:〇〇<br>定休日：〇曜日</div>
+        </div>
+      </div>
+      <div class="m-sns">
+        <div class="m-sns-btn line">LINE予約</div>
+        <div class="m-sns-btn ig">Instagram</div>
+        <div class="m-sns-btn gmap">Googleマップ</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="m-cta">
+      <div class="m-cta-title">ご予約・お問い合わせ</div>
+      <div class="m-cta-sub">初めての方もお気軽にどうぞ。LINEからのご予約が便利です。</div>
+      <div class="m-cta-btns">
+        <div class="m-cta-btn-main">Web予約フォーム</div>
+        <div class="m-cta-btn-line">📲 LINEで予約</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="section scope">
+  <div class="sec-label">Scope of Work</div>
+  <h2 class="sec-title">対応範囲</h2>
+  <p class="sec-body">ご依頼いただいた内容すべてに対応します。既存コンテンツを活かしながら、SWELLで一新します。</p>
+  <div class="scope-list">
+    <div class="scope-row"><span class="scope-row-label">SWELLテーマへの変更・設定</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">トップページのデザインリニューアル</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">スマホ対応の最適化</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">既存コンテンツの崩れ修正・引き継ぎ</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">Googleマップ・LINE・Instagram導線整備</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">MEO・SEO対策（基本設定）</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">ブログ更新できる操作説明</span><span class="scope-val">込み</span></div>
+    <div class="scope-row"><span class="scope-row-label">補助金申請用 見積書の発行</span><span class="scope-val beige">必須対応</span></div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <h2 class="sec-title">概算見積もり</h2>
+  <p class="sec-body">ご提示の予算10〜15万円での対応を想定しております。現在のサイトを確認後に詳細見積もりをご提示します。</p>
+  <div class="estimate-box">
+    <div class="estimate-header">
+      <h3>WordPress SWELL リニューアル一式</h3>
+      <div class="estimate-price">132,000円<small>税込</small></div>
+    </div>
+    <div class="estimate-rows">
+      <div class="estimate-row"><span class="estimate-row-label">SWELLテーマ変更・設定・カスタマイズ</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">トップページリニューアル（6〜7ページ）</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">既存コンテンツ引き継ぎ・崩れ修正</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">Googleマップ・LINE・Instagram導線整備</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">MEO・SEO基本設定</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">操作説明・補助金見積書発行</span><span class="estimate-row-val">込み</span></div>
+      <div class="estimate-row"><span class="estimate-row-label">納期目安</span><span class="estimate-row-val">2026年7月末まで</span></div>
+    </div>
+    <div class="estimate-note">※現在のサイトURLをご共有いただければ、詳細な対応範囲と正式お見積もりをご提示します。補助金申請用の見積書は正式なフォーマットで発行いたします。</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">進め方の流れ</h2>
+  <div class="process-steps">
+    <div class="step"><div class="step-left"><div class="step-num">01</div><div class="step-line"></div></div><div class="step-content"><h3>現サイト確認・ヒアリング</h3><p>現在のサイトURLを拝見し、デザインイメージ・優先改善ポイントを確認。補助金見積書に必要な情報もお伺いします。</p><span class="step-duration">〜3〜5日</span></div></div>
+    <div class="step"><div class="step-left"><div class="step-num">02</div><div class="step-line"></div></div><div class="step-content"><h3>デザイン方針の確認</h3><p>SWELLでのリニューアル後のイメージをご確認いただきます。北欧ナチュラル・余白・写真優先の方向性をすり合わせます。</p><span class="step-duration">〜1週間</span></div></div>
+    <div class="step"><div class="step-left"><div class="step-num">03</div><div class="step-line"></div></div><div class="step-content"><h3>SWELL実装・コンテンツ移行</h3><p>テーマ変更・デザインカスタマイズ・既存コンテンツ引き継ぎ・各SNS導線整備・MEO設定まで一貫対応します。</p><span class="step-duration">〜3〜4週間</span></div></div>
+    <div class="step"><div class="step-left"><div class="step-num">04</div><div class="step-line"></div></div><div class="step-content"><h3>確認・修正・操作説明・納品</h3><p>各デバイスでの表示確認・修正後に納品。ブログ更新の操作説明と補助金見積書を合わせてお渡しします。</p><span class="step-duration">〜1週間</span></div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link"><div><h4>Webサイト・HP実装実績</h4><p>writeful.academy</p></div><span class="p-arrow">→</span></a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link"><div><h4>LP・コーポレートサイト実績</h4><p>kairos-portfolio</p></div><span class="p-arrow">→</span></a>
+    <a href="https://shibue-shoten.github.io/shibue320/index.html" target="_blank" rel="noopener" class="portfolio-link"><div><h4>コーポレートサイト実績</h4><p>shibue-shoten</p></div><span class="p-arrow">→</span></a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center">現在のサイトを<br>見せてください。</h2>
+  <p class="sec-body" style="text-align:center;max-width:480px;margin:0 auto">現在のサイトURLをご共有いただければ、優先度の高い改善ポイントから整理させていただきます。補助金申請の見積書も問題なく対応できます。</p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">美容サロンのHPリニューアルにおいては、「写真の見せ方」と「予約までの流れ」がそのまま集客に直結すると考えています。北欧ナチュラル・隠れ家サロンのコンセプトはSWELLとの相性が非常に良く、余白設計とトーン統一で大きく印象を変えられます。まずは現在のサイトを拝見したうえで、優先度の高い改善ポイントからご提案させていただきます。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for makao27様</p>
+</footer>
+</body>
+</html>
